@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexoStudio | Agenție de Web Design Profesional</title>
+    <style>
+        :root {
+            --bg-dark: #0a0b10;
+            --bg-card: #121420;
+            --bg-card-hover: #191c2c;
+            --text-light: #ffffff;
+            --text-muted: #a0a5b5;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.3);
+            --secondary: #3b82f6;
+            --accent: #8b5cf6;
+            --border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        header {
+            background-color: rgba(10, 11, 16, 0.85);
+            border-bottom: 1px solid var(--border-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-light);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--text-light);
+            padding: 10px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 150px 20px 100px 20px;
+            background: radial-gradient(circle at 50% 30%, rgba(99, 102, 241, 0.15) 0%, rgba(10, 11, 16, 0) 70%);
+            position: relative;
+        }
+
+        .badge {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--primary);
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 900px;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 20px;
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--text-light);
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .section-padding {
+            padding: 120px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 40px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header h2 span {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 18px;
+            margin-top: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+            border-color: transparent !important;
+            box-shadow: 0 5px 15px var(--primary-glow);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background-color: var(--bg-card-hover);
+            border-color: rgba(99, 102, 241, 0.2);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 22px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 50px 35px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-card.popular {
+            border-color: var(--primary);
+            background: linear-gradient(180deg, #161828 0%, #121420 100%);
+        }
+
+        .pricing-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .pricing-card.popular h3 {
+            color: var(--primary);
+        }
+
+        .price-box {
+            margin-bottom: 35px;
+        }
+
+        .price-box .amount {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+
+        .price-box .currency {
+            font-size: 20px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-left: 5px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 40px;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 60px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 60px;
+        }
+
+        .contact-info-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .contact-info-panel h3 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .contact-info-panel p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .info-item .label {
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .info-item .value {
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        form label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        form input, form select, form textarea {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+            color: var(--text-light);
+            font-size: 15px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        form input:focus, form select:focus, form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid #10b981;
+            color: #10b981;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            background-color: #08090d;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .footer-credit {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        @media (max-width: 968px) {
+            .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px 25px;
+            }
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-dark);
+                border-bottom: 1px solid var(--border-color);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                gap: 12px;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#acasa" class="logo">Nexo<span>Studio</span></a>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <nav id="nav-menu">
+                <a href="#acasa">Acasă</a>
+                <a href="#despre">Servicii</a>
+                <a href="#portofoliu">Modele Demo</a>
+                <a href="#tarife">Tarife</a>
+                <a href="#contact">Contact</a>
+                <a href="#contact" class="nav-btn">Solicită ofertă</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="acasa" class="hero">
+        <div class="badge">Web Design Agency</div>
+        <h1>Creăm site-uri moderne pentru afaceri care vor să <span>crească</span></h1>
+        <p>NexoStudio realizează website-uri rapide, elegante și optimizate pentru telefon.</p>
+        <div class="hero-buttons">
+            <a href="#portofoliu" class="btn-primary">Vezi Demo-uri</a>
+            <a href="#contact" class="btn-secondary">Contact</a>
+        </div>
+    </section>
+
+    <section id="despre" class="section-padding">
+        <div class="section-header">
+            <h2>Transformăm ideile în <span>experiențe digitale</span></h2>
+            <p>NexoStudio creează site-uri pentru cafenele, restaurante, saloane și afaceri locale.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">★</div>
+                <h3>Design Premium</h3>
+                <p>Site-uri cu aspect profesional, curate și croite perfect pentru brandul tău.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Responsive</h3>
+                <p>Perfect pe telefon și calculator. Experiență de navigare impecabilă pe orice ecran.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Rapiditate</h3>
+                <p>Proiecte realizate eficient, optimizate pentru timpi de încărcare extrem de rapizi.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portofoliu" class="section-padding" style="border-top: 1px solid var(--border-color); background: radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.04) 0%, rgba(10, 11, 16, 0) 60%);">
+        <div class="section-header">
+            <div class="badge" style="margin-bottom: 15px;">Showcase Proiecte</div>
+            <h2>Modele <span>Demo per Pachet</span></h2>
+            <p>Apasă pe butoane pentru a schimba instant modelul și a vedea diferențele de design dintre tarife.</p>
+        </div>
+
+        <div class="demo-tabs-container" style="display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; flex-wrap: wrap;">
+            <button class="tab-btn active" onclick="switchDemo('clasic', this)" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); color: var(--text-light); padding: 12px 28px; font-size: 14px; font-weight: 600; border-radius: 50px; cursor: pointer; transition: all 0.3s;">
+                ☕ Model Clasic (200 LEI)
+            </button>
+            <button class="tab-btn" onclick="switchDemo('business', this)" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); color: var(--text-light); padding: 12px 28px; font-size: 14px; font-weight: 600; border-radius: 50px; cursor: pointer; transition: all 0.3s;">
+                💈 Model Business (500 LEI)
+            </button>
+            <button class="tab-btn" onclick="switchDemo('premium', this)" style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); color: var(--text-light); padding: 12px 28px; font-size: 14px; font-weight: 600; border-radius: 50px; cursor: pointer; transition: all 0.3s;">
+                🌸 Model Premium (650 LEI)
+            </button>
+        </div>
+
+        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 20px; padding: 40px; min-height: 450px; display: flex; align-items: center;">
+            <div id="demo-content-wrap" style="width: 100%; display: grid; grid-template-columns: 1.2fr 1fr; gap: 50px; align-items: center; transition: all 0.3s ease;">
+                
+                <div style="position: relative; border-radius: 12px; overflow: hidden; height: 320px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.05);">
+                    <img id="demo-img" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop" alt="Preview Model" style="width: 100%; height: 100%; object-fit: cover;">
+                    <div id="demo-badge-tag" style="position: absolute; top: 20px; left: 20px; background: #6366f1; color: white; padding: 6px 14px; font-size: 12px; font-weight: 700; border-radius: 4px; text-transform: uppercase; letter-spacing: 1px;">
+                        One-Page Clasic
+                    </div>
+                </div>
+
+                <div>
+                    <span id="demo-mini-title" style="color: var(--primary); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: 10px;">
+                        NICHĂ: CAFENELE, BISTRO & AFACERI LOCALE
+                    </span>
+                    <h3 id="demo-title" style="font-size: 36px; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.5px;">
+                        Atelier Coffee ☕
+                    </h3>
+                    <p id="demo-desc" style="color: var(--text-muted); font-size: 16px; margin-bottom: 30px; line-height: 1.7;">
+                        Un model elegant bazat pe minimalism cald, ideal pentru prezentarea rapidă a serviciilor, meniului sau a locației. Structură tip One-Page complet optimizată, creată special pentru încărcare instantanee și conversie pe telefoanele mobile.
+                    </p>
+                    <a id="demo-link" href="https://coffebrasov.netlify.app/" target="_blank" class="btn-primary" style="padding: 14px 30px; font-size: 15px; display: inline-block;">
+                        Deschide Live Demo ➔
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="tarife" class="section-padding" style="border-top: 1px solid var(--border-color);">
+        <div class="section-header">
+            <h2>Pachete & <span>Servicii</span></h2>
+            <p>Alege planul potrivit pentru vizibilitatea și dezvoltarea online a afacerii tale.</p>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Site Clasic</h3>
+                <div class="price-box">
+                    <span class="amount">200</span>
+                    <span class="currency">LEI</span>
+                </div>
+                <ul class="pricing-features">
+                    <li>Site de prezentare</li>
+                    <li>Design modern</li>
+                    <li>Optimizare mobil</li>
+                </ul>
+                <a href="#contact" class="btn-secondary" style="text-align: center; margin-top: auto;">Alege Pachet</a>
+            </div>
+
+            <div class="pricing-card popular">
+                <h3>Site Business</h3>
+                <div class="price-box">
+                    <span class="amount">500</span>
+                    <span class="currency">LEI</span>
+                </div>
+                <ul class="pricing-features">
+                    <li>Mai multe pagini structurate</li>
+                    <li>Galerie foto/video dedicată</li>
+                    <li>Formular contact profesional</li>
+                    <li>Optimizare SEO de bază</li>
+                </ul>
+                <a href="#contact" class="btn-primary" style="text-align: center; margin-top: auto;">Alege Pachet</a>
+            </div>
+
+            <div class="pricing-card">
+                <h3>Site Premium</h3>
+                <div class="price-box">
+                    <span class="amount">650</span>
+                    <span class="currency">LEI</span>
+                </div>
+                <ul class="pricing-features">
+                    <li>Design 100% personalizat</li>
+                    <li>Animații grafice subtile și elegante</li>
+                    <li>Funcții extra & integrări avansate</li>
+                    <li>Suport tehnic dedicat</li>
+                </ul>
+                <a href="#contact" class="btn-secondary" style="text-align: center; margin-top: auto;">Alege Pachet</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding" style="border-top: 1px solid var(--border-color);">
+        <div class="contact-layout">
+            <div class="contact-info-panel">
+                <div>
+                    <h3>Începem proiectul tău?</h3>
+                    <p>Hai să discutăm despre ideea ta. Completează formularul sau trimite un email rapid.</p>
+                </div>
+                <div class="info-details">
+                    <div class="info-item">
+                        <span class="label">Email Direct</span>
+                        <span class="value">nexostudio.romania@gmail.com</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-container" style="position: relative;">
+                <!-- Formular integrat cu Web3Forms pentru a trimite mesajul direct pe nexostudio.romania@gmail.com -->
+                <form action="https://api.web3forms.com/submit" method="POST" id="agency-form">
+                    
+                    <!-- Cheie publică Web3Forms pentru nexostudio.romania@gmail.com -->
+                    <input type="hidden" name="access_key" value="40289f3f-7780-4589-b09a-443dea990189">
+                    <input type="hidden" name="subject" value="Mesaj nou de pe site-ul NexoStudio">
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Nume complet</label>
+                            <input type="text" id="name" name="Nume Complet" required placeholder="Ex: Andrei Ionescu">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="Email" required placeholder="Ex: andrei@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Telefon</label>
+                            <input type="tel" id="phone" name="Telefon" required placeholder="Ex: 07xxxxxxxx">
+                        </div>
+                        <div class="form-group">
+                            <label for="type">Tip proiect</label>
+                            <select id="type" name="Tip Proiect">
+                                <option value="Site Clasic">Site Clasic - 200 lei</option>
+                                <option value="Site Business">Site Business - 500 lei</option>
+                                <option value="Site Premium">Site Premium - 650 lei</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Buget estimat</label>
+                        <select id="budget" name="Buget">
+                            <option value="Sub 300 lei">Sub 300 lei</option>
+                            <option value="300 - 600 lei">300 - 600 lei</option>
+                            <option value="Peste 600 lei">Peste 600 lei</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="details">Detalii proiect</label>
+                        <textarea id="details" name="Detalii Proiect" rows="5" required placeholder="Descrie pe scurt ce fel de site îți dorești..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; padding: 16px;">Trimite cererea</button>
+                </form>
+
+                <div class="success-message" id="form-success">
+                    Mulțumim! Mesajul a fost trimis cu succes către NexoStudio. Vom reveni în cel mai scurt timp.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-copyright">
+                <strong>NexoStudio</strong> © 2026. Toate drepturile rezervate.
+            </div>
+            <div class="footer-credit">
+                Web Design & Development
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenu.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenu.classList.toggle('open');
+        });
+
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        const form = document.getElementById('agency-form');
+        const successMsg = document.getElementById('form-success');
+
+        form.addEventListener('submit', function(e) {
+            // Opțional poți lăsa trimiterea nativă sau să afișezi mesajul de succes
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+            }, 500);
+        });
+
+        const demoData = {
+            clasic: {
+                miniTitle: "NICHĂ: CAFENELE, BISTRO & AFACERI LOCALE",
+                title: "Atelier Coffee ☕",
+                desc: "Un model elegant bazat pe minimalism cald, ideal pentru prezentarea rapidă a serviciilor, meniului sau a locației. Structură tip One-Page complet optimizată, creată special pentru încărcare instantanee și conversie pe telefoanele mobile.",
+                img: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=800&auto=format&fit=crop",
+                badge: "One-Page Clasic",
+                badgeBg: "#6366f1",
+                link: "https://coffebrasov.netlify.app/"
+            },
+            business: {
+                miniTitle: "NICHĂ: SALOANE, BARBER SHOPS & SERVICII",
+                title: "Nexo Barber Studio 💈",
+                desc: "Model de site avansat, cu un stil vizual modern întunecat și accente neon electrice. Include secțiuni dedicate pentru cataloage de servicii cu imagini premium, detalii tehnice extinse și un formular digital structurat pentru programări.",
+                img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=800&auto=format&fit=crop",
+                badge: "Multi-Section Business",
+                badgeBg: "#00ffcc",
+                link: "https://barber-demoo.netlify.app/"
+            },
+            premium: {
+                miniTitle: "NICHĂ: CLINICI PRIVATE, LUXURY SPA & WELLNESS",
+                title: "ZenSpa & Wellness 🌸",
+                desc: "Vârful de gamă în materie de design web. Layout asimetric premium tip editorial luxury, paletă cromatică fină (auriu/crem), tipografie exclusivistă de modă și o structură complet securizată cu formulare avansate pentru clienți exigenți.",
+                img: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=800&auto=format&fit=crop",
+                badge: "Luxury Premium",
+                badgeBg: "#d4b373",
+                link: "https://zenspa-demo.netlify.app/"
+            }
+        };
+
+        function switchDemo(key, element) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            element.classList.add('active');
+
+            const img = document.getElementById('demo-img');
+            const badge = document.getElementById('demo-badge-tag');
+            const miniTitle = document.getElementById('demo-mini-title');
+            const title = document.getElementById('demo-title');
+            const desc = document.getElementById('demo-desc');
+            const link = document.getElementById('demo-link');
+
+            const wrap = document.getElementById('demo-content-wrap');
+            wrap.style.opacity = 0;
+
+            setTimeout(() => {
+                img.src = demoData[key].img;
+                badge.innerText = demoData[key].badge;
+                badge.style.background = demoData[key].badgeBg;
+                if(key === 'business') badge.style.color = '#0a0b10'; else badge.style.color = '#fff';
+                
+                miniTitle.innerText = demoData[key].miniTitle;
+                title.innerText = demoData[key].title;
+                desc.innerText = demoData[key].desc;
+                link.href = demoData[key].link;
+
+                wrap.style.opacity = 1;
+            }, 300);
+        }
+    </script>
+</body>
+</html>
